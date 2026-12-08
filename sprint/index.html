@@ -147,6 +147,55 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
   .hero-copy { display: block; padding: 0 0 12pt; }
   .hero .progress, .hero-art, .hero .hero-kicker, .hero .hero-line { display: none; }
 }
+.study-guide {
+  margin: 0 0 19px;
+  background: var(--paper);
+  border: 1px solid var(--soft);
+  border-radius: 12px;
+}
+.study-guide summary {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+.study-guide summary::-webkit-details-marker { display: none; }
+.study-guide summary::after {
+  content: "";
+  align-self: center;
+  margin-inline-start: auto;
+  width: 7px;
+  height: 7px;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.study-guide[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.guide-preview { color: var(--sub); font-size: 13px; font-weight: 400; }
+.guide-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 24px;
+  border-top: 1px solid var(--soft);
+  padding: 16px 18px 20px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.guide-body h2 { font-size: 16px; margin-bottom: 7px; }
+.guide-body p + p, .guide-body li + li { margin-top: 7px; }
+.guide-body ol { margin: 0; padding-inline-start: 1.35em; }
+@media (max-width: 700px) {
+  .study-guide summary { gap: 8px; padding-inline: 12px; }
+  .guide-preview { font-size: 12px; }
+  .guide-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media print { .study-guide { display: none; } }
+
 </style>
 </head>
 <body>
@@ -161,6 +210,27 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
   </div>
   <img class="hero-art" id="hero-art" src="./dawn-path.webp" alt="油画中，一位背着书包的人踏着山间小径走向晨光" width="1200" height="800" fetchpriority="high">
 </section>
+<details class="study-guide" id="study-guide">
+  <summary>
+    <span>使用说明</span>
+    <span class="guide-preview">300 分护综，300 条冲刺背诵重点</span>
+  </summary>
+  <div class="guide-body">
+    <section aria-labelledby="guide-purpose">
+      <h2 id="guide-purpose">我为什么做这份清单</h2>
+      <p>护理综合专业课满分 300 分。临近考试，很多同学手上有真题，翻来翻去还是不知道先背什么。我围绕历年真题常见的考查方向，把容易考、容易混、需要闭卷说清的内容压成 300 条。每条都标了教材页码，卡住了就能翻回去核对。</p>
+      <p>这份清单想帮你省下反复翻找的时间，把精力用在回忆和纠错上。背到最后，你应该更清楚哪些能说全、哪些还要再翻一次书。</p>
+    </section>
+    <section aria-labelledby="guide-steps">
+      <h2 id="guide-steps">怎么用</h2>
+      <ol>
+        <li><strong>先选一科、一类。</strong>单选背判断依据，数值连单位和适用条件一起背，多选试着一次说全，案例按「看依据、排轻重、写措施、看效果」练。</li>
+        <li><strong>先背，再看答案。</strong>打开「遮住答案」，看着知识点标题自己说一遍。说不全就点「显示答案」，顺着教材页码回去查漏掉的那一句。</li>
+        <li><strong>下一轮只背卡住的。</strong>能独立说全再点 ✓，容易忘的点 ☆。第二天用「未掌握」或「只看收藏」再走一轮。收藏和进度保存在当前浏览器。</li>
+      </ol>
+    </section>
+  </div>
+</details>
 <nav class="nav" id="tabs" aria-label="背诵模块"></nav>
 <div class="toolbar">
 <label class="filterlabel" for="search">搜索考点或答案</label><input class="control search" id="search" type="search" placeholder="搜索考点或答案，如 房颤、血钾">
