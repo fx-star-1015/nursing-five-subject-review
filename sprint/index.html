@@ -194,6 +194,12 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
   .guide-preview { font-size: 12px; }
   .guide-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
+.guide-closing {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid var(--soft);
+}
+.guide-closing h2 { color: var(--accent); }
 @media print { .study-guide { display: none; } }
 
 </style>
@@ -228,6 +234,10 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
         <li><strong>先背，再看答案。</strong>打开「遮住答案」，看着知识点标题自己说一遍。说不全就点「显示答案」，顺着教材页码回去查漏掉的那一句。</li>
         <li><strong>下一轮只背卡住的。</strong>能独立说全再点 ✓，容易忘的点 ☆。第二天用「未掌握」或「只看收藏」再走一轮。收藏和进度保存在当前浏览器。</li>
       </ol>
+    </section>
+    <section class="guide-closing" aria-labelledby="guide-closing-title">
+      <h2 id="guide-closing-title">写在最后</h2>
+      <p>希望你背完再回头看，会笑着说一句：「嗯，这些我都会，原来也没那么难。」这一路认真背过、想过的东西，到了考场，都能给你一点底气。带着这份信心走进考场，读清每一道题，把会的稳稳写下来。祝你考试顺利。</p>
     </section>
   </div>
 </details>
