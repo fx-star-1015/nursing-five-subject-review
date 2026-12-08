@@ -176,7 +176,8 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
   transform: translateY(-2px) rotate(45deg);
 }
 .study-guide[open] summary::after { transform: translateY(2px) rotate(225deg); }
-.guide-preview { color: var(--sub); font-size: 13px; font-weight: 400; }
+.hero .hero-scope { margin-top: 9px; color: var(--sub); font-size: 13px; }
+@media print { .hero .hero-scope { display: none; } }
 .guide-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -191,7 +192,6 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
 .guide-body ol { margin: 0; padding-inline-start: 1.35em; }
 @media (max-width: 700px) {
   .study-guide summary { gap: 8px; padding-inline: 12px; }
-  .guide-preview { font-size: 12px; }
   .guide-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 .guide-closing {
@@ -213,13 +213,13 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
     <h1 id="title">考前背诵清单</h1>
     <p class="hero-line" id="hero-line">每天背一点，离想去的地方近一点。</p>
     <div class="progress"><span><strong id="mastered">0</strong> / 300 已掌握</span><progress id="progress" max="300" value="0" aria-label="背诵进度"></progress></div>
+    <p class="hero-scope">300 分护综，300 条冲刺背诵重点</p>
   </div>
   <img class="hero-art" id="hero-art" src="./dawn-path.webp" alt="油画中，一位背着书包的人踏着山间小径走向晨光" width="1200" height="800" fetchpriority="high">
 </section>
 <details class="study-guide" id="study-guide">
   <summary>
     <span>使用说明</span>
-    <span class="guide-preview">300 分护综，300 条冲刺背诵重点</span>
   </summary>
   <div class="guide-body">
     <section aria-labelledby="guide-purpose">
