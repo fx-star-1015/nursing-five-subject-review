@@ -178,6 +178,17 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
 .study-guide[open] summary::after { transform: translateY(2px) rotate(225deg); }
 .hero .hero-scope { margin-top: 9px; color: var(--sub); font-size: 13px; }
 @media print { .hero .hero-scope { display: none; } }
+.guide-envelope {
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  flex: 0 0 27px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--wash);
+  font: 17px/1 "Segoe UI Symbol", sans-serif;
+}
+.guide-invitation { color: var(--sub); font-size: 12px; font-weight: 400; }
 .guide-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -219,7 +230,9 @@ progress, progress::-webkit-progress-bar { background: #e3d5e8; }
 </section>
 <details class="study-guide" id="study-guide">
   <summary>
+    <span class="guide-envelope" aria-hidden="true">✉</span>
     <span>使用说明</span>
+    <span class="guide-invitation">建议点开 · 考生亲启</span>
   </summary>
   <div class="guide-body">
     <section aria-labelledby="guide-purpose">
