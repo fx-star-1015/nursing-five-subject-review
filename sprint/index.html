@@ -40,12 +40,127 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,48px);line-height:1.17;letter-sp
 .foot{padding:20px 0 38px;color:var(--sub);font-size:13px}.jump{display:block;margin:12px 0 0 auto}
 @media(max-width:650px){.shell{width:calc(100% - 28px)}header .shell{height:52px}.hero{padding:30px 0 22px;align-items:start;flex-direction:column;gap:12px}.progress{width:100%;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px}.progress span,.progress progress{margin:0}.progress strong{font-size:18px}.nav button{font-size:13px;gap:4px;padding:10px 3px}.nav small{font-size:11px}.toolbar{margin-bottom:16px}.search{flex-basis:100%}.control{padding:7px 9px;font-size:13px}.item{grid-template-columns:27px minmax(0,1fr) auto;gap:8px;padding:15px 9px 15px 11px}.controls{gap:1px;flex-direction:column}.icon{min-width:28px;min-height:31px;padding:4px 5px}.answer{font-size:15px}.listtitle{gap:4px}}
 @media print{header,.nav,.toolbar,.progress,.controls,.reveal,.jump,.foot{display:none}.shell{width:100%}body{background:white}.hero{padding:0 0 12pt}.item{break-inside:avoid}.list{border:0}}
+
+:root {
+  --ink: #352940;
+  --sub: #665a70;
+  --soft: #e9e0eb;
+  --paper: #fffdff;
+  --bg: #f8f5fa;
+  --accent: #725183;
+  --wash: #f1e8f5;
+  --ring: #725183;
+  --wide: 1120px;
+}
+
+header { background: #fffcfd; }
+header .shell { height: 62px; }
+.mark { background: #62476e; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  margin: 27px 0 27px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid #e7dce6;
+  background: linear-gradient(140deg, #fbf5f4 0%, #f1e6f2 80%);
+  box-shadow: 0 12px 34px #48304f0b;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(24px, 4vw, 53px);
+}
+.hero-art {
+  width: 100%;
+  height: 100%;
+  min-height: 370px;
+  max-height: 444px;
+  display: block;
+  object-fit: cover;
+  object-position: 63% 54%;
+  background: #d3b5bf;
+}
+h1 {
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  font-size: clamp(35px, 4.4vw, 57px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -.018em;
+  color: #3d2b47;
+}
+.hero .hero-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: #705875;
+  letter-spacing: .13em;
+  margin: 0 0 13px;
+}
+.hero .hero-line {
+  font-size: 16px;
+  color: #654b6e;
+  margin-top: 16px;
+}
+.hero .progress {
+  width: min(100%, 244px);
+  border-top: 1px solid #e0d1e1;
+  padding-top: 13px;
+  margin-top: 25px;
+}
+.hero .progress strong { color: #583b67; }
+progress, progress::-webkit-progress-bar { background: #e3d5e8; }
+.nav button[aria-pressed=true] { background: #ebdeef; color: #4e345d; }
+.topic { background: #f2eaf5; color: #654d72; }
+.answer, .memorise { color: #59396e; }
+.nav, .list, .control { background: var(--paper); }
+.answer { font-size: 17px; }
+
+@media (max-width: 750px) {
+  header .shell { height: 54px; }
+  .hero { grid-template-columns: minmax(0, 1fr); margin-top: 16px; margin-bottom: 19px; }
+  .hero-copy { padding: 23px 22px 20px; }
+  .hero-kicker { letter-spacing: .10em; }
+  .hero .hero-line { margin-top: 8px; font-size: 15px; }
+  .hero .progress {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    padding-top: 8px;
+    width: 100%;
+  }
+  .hero .progress span { margin: 0; }
+  .hero .progress progress { margin: 0; }
+  .hero-art { min-height: 0; height: clamp(160px, 47vw, 300px); object-position: 62% 54%; }
+  .answer { font-size: 16px; }
+}
+
+@media print {
+  .hero { display: block; margin: 0; box-shadow: none; border: 0; background: white; }
+  .hero-copy { display: block; padding: 0 0 12pt; }
+  .hero .progress, .hero-art, .hero .hero-kicker, .hero .hero-line { display: none; }
+}
 </style>
 </head>
 <body>
 <header><div class="shell"><div class="brand"><span class="mark">308</span> 护理考研</div><span class="quiet">ice冰冰 · 高分学姐团</span></div></header>
 <main id="top" class="shell">
-<section class="hero" aria-labelledby="title"><div><h1 id="title">考前背诵清单</h1><p>护理综合考前速背 · 结合历年真题整理</p></div><div class="progress"><span><strong id="mastered">0</strong> / 300 已掌握</span><progress id="progress" max="300" value="0" aria-label="背诵进度"></progress></div></section>
+<section class="hero" aria-labelledby="title">
+  <div class="hero-copy">
+    <p class="hero-kicker">护理综合 · 考前速背</p>
+    <h1 id="title">考前背诵清单</h1>
+    <p class="hero-line">每天背一点，离想去的地方近一点。</p>
+    <div class="progress"><span><strong id="mastered">0</strong> / 300 已掌握</span><progress id="progress" max="300" value="0" aria-label="背诵进度"></progress></div>
+  </div>
+  <img class="hero-art" src="./dawn-path.webp" alt="油画中，一位背着书包的人踏着山间小径走向晨光" width="1200" height="800" fetchpriority="high">
+</section>
 <nav class="nav" id="tabs" aria-label="背诵模块"></nav>
 <div class="toolbar">
 <label class="filterlabel" for="search">搜索考点或答案</label><input class="control search" id="search" type="search" placeholder="搜索考点或答案，如 房颤、血钾">
