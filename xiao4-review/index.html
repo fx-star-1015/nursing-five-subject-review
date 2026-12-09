@@ -31,7 +31,7 @@ h2{font-size:19px}
 h3{font-size:16px}
 .group{border:1px solid var(--border);border-radius:12px;background:var(--paper);overflow:hidden;margin:12px 0}
 .group-title{padding:11px 16px;background:#f3eaf6;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.row,.mnemonic{padding:11px 16px;border-top:1px solid var(--border)}
+.row{padding:11px 16px;border-top:1px solid var(--border)}
 .row summary{padding-block:2px;font-weight:650}
 .tag{display:inline-block;margin-right:7px;color:var(--accent);background:#f2eaf6;border-radius:5px;padding:1px 5px;font-size:12px;font-weight:600;vertical-align:1px;white-space:nowrap}
 .row p{margin-top:6px}
@@ -42,12 +42,28 @@ h3{font-size:16px}
 .tree .row::before{content:"";position:absolute;top:24px;left:-16px;width:13px;border-top:1px solid #cbb7d4}
 .tags{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px}
 .tags button{border:1px solid var(--border);background:var(--paper);border-radius:20px;padding:4px 11px;font-size:13px}
-.mnemonic{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}
-.mnemonic .tag{align-self:start;width:max-content}
-.mnemonic p + p{margin-top:3px}
-.lookup{padding:9px 16px}
-.lookup p+p{margin-top:4px}
-.lookup strong{color:var(--accent)}
+.review-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.review-table th,.review-table td{padding:10px 15px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.review-table thead th{background:#f4f0f6;color:var(--muted);font-size:13px;font-weight:650}
+.review-table tbody tr{border-top:1px solid var(--border)}
+.review-table tbody th{font-weight:650}
+.lookup-table th:first-child{width:34%}
+.lookup-table tbody th{background:#eef2ec;color:#3e5844;border-inline-end:1px solid #e0e7df}
+.lookup-table tbody td{color:var(--ink)}
+.lookup-group summary::after{content:"+";margin-inline-start:auto;color:var(--accent)}
+.lookup-group[open] summary::after{content:"−"}
+.memory-table th:first-child{width:152px}
+.memory-table tbody th{background:var(--mn-soft);color:var(--mn-ink)}
+.mnemonic .question-ref{display:block;white-space:nowrap}
+.mnemonic .subject-mark{display:inline-block;margin-top:4px;font-size:12px}
+.mnemonic .memory{color:var(--mn-ink);font-weight:750}
+.mnemonic .chain{margin-top:3px;color:#625345;font-size:13px}
+.mnemonic td{background:#fffbf3}
+.subject-ma{--mn-soft:#eaf1e8;--mn-ink:#345740}
+.subject-sz{--mn-soft:#f4e7ed;--mn-ink:#7b3c5b}
+.subject-sg{--mn-soft:#f8edd9;--mn-ink:#704c23}
+.subject-sf{--mn-soft:#eee8f7;--mn-ink:#614685}
+.subject-dd{--mn-soft:#e5eff5;--mn-ink:#345972}
 .hero{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);border-radius:15px;overflow:hidden;border:1px solid var(--border);margin-bottom:17px;background:#f4eaf1}
 .hero-copy{align-self:center;padding:clamp(18px,3.4vw,35px)}
 .hero-copy .lead{margin:10px 0 0}
@@ -69,8 +85,10 @@ h3{font-size:16px}
   main{width:calc(100% - 26px);padding-top:29px}
   .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tabs button{font-size:14px}
-  .row,.mnemonic,.lookup{padding-inline:11px}
-  .mnemonic{grid-template-columns:1fr;gap:3px}
+  .row{padding-inline:11px}
+  .review-table th,.review-table td{padding:8px;font-size:14px}
+  .review-table thead th,.mnemonic .chain{font-size:12px}
+  .memory-table th:first-child{width:90px}
   .group-title{padding-inline:11px}
   .hero{grid-template-columns:1fr}
   .hero-art{height:clamp(145px,47vw,220px)}
@@ -183,31 +201,54 @@ function themesView(rows){
     return box;
   });
 }
+function reviewTable(kind,title,columns){
+  const table=el('table','review-table '+kind);
+  table.setAttribute('aria-label',title);
+  const header=table.createTHead().insertRow();
+  for(const column of columns){
+    const cell=el('th','',column);
+    cell.scope='col';
+    header.append(cell);
+  }
+  return table;
+}
 function lookupView(rows){
   return [...grouped(rows,row=>row.category)].map(([category,items])=>{
-    const box=el('details','group');
+    const box=el('details','group lookup-group');
     box.open=Boolean(state.search.trim());
     const head=el('summary','group-title');
     head.append(el('strong','',category),el('span','hint',items.length+' 条'));
     box.append(head);
-    for(const row of items){
-      const wrap=el('div','row lookup');
-      wrap.append(el('strong','',row.cue),el('p','',row.answer));
-      box.append(wrap);
+    const table=reviewTable('lookup-table',category,['看到什么','可以怎么答']);
+    const body=table.createTBody();
+    for(const item of items){
+      const row=body.insertRow();
+      const cue=el('th','',item.cue);
+      cue.scope='row';
+      row.append(cue,el('td','',item.answer));
     }
+    box.append(table);
     return box;
   });
 }
 function memoryView(rows){
+  const colors=['ma','sz','sg','sf','dd'];
   return [...grouped(rows,q=>q.paper)].map(([paper,items])=>{
-    const box=group('卷'+'一二三四'[paper-1],items.length+' 问');
+    const title='卷'+'一二三四'[paper-1];
+    const box=group(title,items.length+' 问');
+    const table=reviewTable('memory-table',title+'口诀',['题号 / 科目','口诀与展开顺序']);
+    const body=table.createTBody();
     for(const q of items){
-      const row=el('div','mnemonic');
-      const text=el('div');
-      text.append(el('p','memory',q.memory),el('p','hint',q.chain));
-      row.append(label(format(q)),text);
-      box.append(row);
+      const row=body.insertRow();
+      row.className='mnemonic subject-'+colors[q.number-34];
+      const ref=el('th');
+      ref.scope='row';
+      ref.append(el('span','question-ref',format(q)),el('span','subject-mark',q.subject));
+      const content=el('td');
+      content.append(el('p','memory',q.memory),el('p','chain',q.chain));
+      row.append(ref,content);
     }
+    box.append(table);
     return box;
   });
 }
