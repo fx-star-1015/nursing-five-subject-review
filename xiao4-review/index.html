@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="肖四分析题的思维导图、按主题四套连背、万能检索库和口诀总表。">
+<title>肖四分析题 · 考前背诵清单</title>
+<style>
+:root{color-scheme:light;--ink:#34283f;--muted:#63566d;--accent:#69477e;--light:#efe4f4;--border:#e5dce9;--paper:#fffdfd;--canvas:#f8f5fa}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--canvas);font:16px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{width:min(100% - 48px,960px);margin:0 auto;padding:52px 0 64px}
+h1,h2,h3,p{margin:0}
+h1{font-family:"Songti SC",SimSun,serif;font-size:clamp(32px,5.5vw,48px);line-height:1.16}
+.lead{color:var(--muted);margin:12px 0 24px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:var(--accent);text-underline-offset:3px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border:1px solid var(--border);border-radius:13px;background:var(--paper)}
+.tabs button,.filters button{background:transparent;border:0;border-radius:8px;color:var(--muted);padding:10px 7px}
+button[aria-pressed="true"]{background:var(--light);color:var(--accent);font-weight:700}
+button:hover{color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.filters button{font-size:14px;padding:5px 12px;border:1px solid var(--border)}
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 18px;align-items:center}
+.bar input{flex:1;min-width:min(100%,220px);width:100%;background:var(--paper);border:1px solid var(--border);border-radius:9px;padding:8px 12px}
+#count,.hint,.source{font-size:13px;color:var(--muted)}
+.heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+h2{font-size:19px}
+h3{font-size:16px}
+.group{border:1px solid var(--border);border-radius:12px;background:var(--paper);overflow:hidden;margin:12px 0}
+.group-title{padding:11px 16px;background:#f3eaf6;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.row,.mnemonic{padding:11px 16px;border-top:1px solid var(--border)}
+.row summary{padding-block:2px;font-weight:650}
+.tag{display:inline-block;margin-right:7px;color:var(--accent);background:#f2eaf6;border-radius:5px;padding:1px 5px;font-size:12px;font-weight:600;vertical-align:1px;white-space:nowrap}
+.row p{margin-top:6px}
+.detail{padding:0 0 5px 17px}
+.memory{color:var(--accent);font-weight:650}
+.tree{margin-left:16px;padding-left:15px;border-left:1px solid #cbb7d4}
+.tree .row{position:relative;padding-left:8px}
+.tree .row::before{content:"";position:absolute;top:24px;left:-16px;width:13px;border-top:1px solid #cbb7d4}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px}
+.tags button{border:1px solid var(--border);background:var(--paper);border-radius:20px;padding:4px 11px;font-size:13px}
+.mnemonic{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}
+.mnemonic .tag{align-self:start;width:max-content}
+.mnemonic p + p{margin-top:3px}
+.lookup{padding:9px 16px}
+.lookup p+p{margin-top:4px}
+.lookup strong{color:var(--accent)}
+.source{margin-top:23px}
+.empty{padding:22px;background:var(--paper);border:1px solid var(--border);border-radius:12px;color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:600px){
+  main{width:calc(100% - 26px);padding-top:29px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs button{font-size:14px}
+  .row,.mnemonic,.lookup{padding-inline:11px}
+  .mnemonic{grid-template-columns:1fr;gap:3px}
+  .group-title{padding-inline:11px}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>肖四分析题背诵清单</h1>
+  <p class="lead">四套卷 · 40 问</p>
+  <nav class="tabs" id="tabs" aria-label="背诵板块"></nav>
+  <div class="filters" id="filters" role="group" aria-label="筛选科目"></div>
+  <div class="bar">
+    <label for="search" class="sr-only">搜索考点、题号或关键词</label>
+    <input id="search" type="search" placeholder="搜考点、题号或关键词">
+  </div>
+  <div class="heading"><h2 id="section-title"></h2><span id="count" role="status"></span></div>
+  <section id="content" aria-labelledby="section-title"></section>
+  <p class="source">按原页题号整理成背诵提示。<a href="https://kaoyan.kaogongchensilu.com/xiao8/xiao4/xiao4-dati.html">对照原分析题讲义</a></p>
+</main>
+<script type="application/json" id="review-data">{"questions":[{"id":"1-34-1","paper":1,"number":34,"part":1,"subject":"马原","theme":"矛盾分析","title":"共性与个性","answer":"事物既有共同规律，也有具体差别。借鉴经验时先找可迁移的原理，再按当地条件调整做法。","memory":"提炼共性，落到本地。"},{"id":"1-34-2","paper":1,"number":34,"part":2,"subject":"马原","theme":"系统与群众","title":"全局、局部与群众实践","answer":"把发展的各个环节放在整体中考虑，分清局部得失与整体成效。实践经验从群众中来，推进时靠群众参与，最后由实践检验。","memory":"整体看方向，群众出办法。"},{"id":"2-34-1","paper":2,"number":34,"part":1,"subject":"马原","theme":"实践与规律","title":"尊重规律与发挥能动性","answer":"客观规律决定行动受哪些条件约束，主观能动性体现在认识规律、利用条件、主动作为。目标要有现实基础，条件也能通过实践改变。","memory":"规律划边界，实践拓空间。"},{"id":"2-34-2","paper":2,"number":34,"part":2,"subject":"马原","theme":"实践与规律","title":"实践和认识","answer":"实践提出认识任务、提供经验并检验认识是否正确。把经验上升为规律性认识，再用它指导新的实践，在反馈中修正。","memory":"做中得知，用知再做。"},{"id":"3-34-1","paper":3,"number":34,"part":1,"subject":"马原","theme":"人与自然","title":"生态条件与发展","answer":"自然环境为社会生产生活提供条件，人的实践又会改变环境。发展要把生态承载能力纳入决策，使保护和发展协调。","memory":"发展立足自然，行动考虑承载。"},{"id":"3-34-2","paper":3,"number":34,"part":2,"subject":"马原","theme":"系统与群众","title":"联系与创新","answer":"事物间的联系客观存在，具体联系往往依赖条件。创新可以识别原先分开的环节，并在现有条件上搭出新的协作关系。","memory":"联系先找条件，创新再接环节。"},{"id":"4-34-1","paper":4,"number":34,"part":1,"subject":"马原","theme":"实践与规律","title":"技术的作用与价值取向","answer":"技术可以提升生产和协作效率，也可能带来新的风险。评价应用要同时看它是否符合客观规律，以及它服务谁、带来什么后果。","memory":"先问有效，再问有益。"},{"id":"4-34-2","paper":4,"number":34,"part":2,"subject":"马原","theme":"矛盾分析","title":"对立统一与新旧转化","answer":"矛盾双方既相互区别，又存在依赖和转化的条件。处理新旧关系要具体判断哪些可以延续，哪些需要调整，哪些能在新条件下转化。","memory":"分清两面，找准转化条件。"},{"id":"1-35-1","paper":1,"number":35,"part":1,"subject":"新思想","theme":"党的建设","title":"为何持续从严治党","answer":"从任务、风险和能力三方面作答。任务越重，越需要组织有力，越要及时解决内部问题，以自我建设保障长期履职。","memory":"任务重，风险多，组织要过硬。"},{"id":"1-35-2","paper":1,"number":35,"part":2,"subject":"新思想","theme":"党的建设","title":"党建服务使命","answer":"以党承担的使命确定党建重点。把组织建设和作风建设落到实际工作中，用履职成效检验管党治党成效。","memory":"使命定重点，实绩看成效。"},{"id":"2-35-1","paper":2,"number":35,"part":1,"subject":"新思想","theme":"高质量发展","title":"新质生产力","answer":"科技创新推动生产要素和产业组织方式变化，使增长更依赖质量与效率。联系产业升级时要说明创新怎样转化为实际生产能力。","memory":"创新起步，产业落地。"},{"id":"2-35-2","paper":2,"number":35,"part":2,"subject":"新思想","theme":"高质量发展","title":"文化与经济社会","answer":"文化能凝聚共识、激发创造，也能通过产品、服务和产业转化带动发展。发展反过来为文化传承和创新提供条件。","memory":"文化聚人心，也能进产业。"},{"id":"3-35-1","paper":3,"number":35,"part":1,"subject":"新思想","theme":"制度与治理","title":"全过程人民民主","answer":"把民主参与贯穿决策、执行和监督等环节。答题时写明群众如何表达意见、意见如何进入决策、落实如何接受监督。","memory":"有表达、有回应、有监督。"},{"id":"3-35-2","paper":3,"number":35,"part":2,"subject":"新思想","theme":"党的建设","title":"党的领导如何贯穿发展","answer":"领导体现在确定方向、统筹资源和推动落实。联系材料时指出具体制度或组织机制，交代如何把部署转成行动。","memory":"定向、统筹、落实。"},{"id":"4-35-1","paper":4,"number":35,"part":1,"subject":"新思想","theme":"制度与治理","title":"区域协作与制度优势","answer":"跨区域合作需要整体统筹和互补分工。用资源怎样流动、公共服务怎样改善、发展成果怎样惠及群众来说明制度怎样发挥作用。","memory":"统筹促互补，成效看民生。"},{"id":"4-35-2","paper":4,"number":35,"part":2,"subject":"新思想","theme":"高质量发展","title":"经济与民生","answer":"经济发展为改善民生提供物质条件。教育、就业和公共服务改善，也会提高发展能力。用群众可感知的变化评价发展成效。","memory":"发展托住民生，民生反哺发展。"},{"id":"1-36-1","paper":1,"number":36,"part":1,"subject":"史纲","theme":"长征与革命","title":"长征中的独立探索","answer":"长征中的转折体现从中国革命实际出发探索道路。写作时把危局、调整和历史影响串起来，说明理论怎样指导具体选择。","memory":"从危局找转折，从实践找道路。"},{"id":"1-36-2","paper":1,"number":36,"part":2,"subject":"史纲","theme":"历史与治理","title":"主要矛盾与中心任务","answer":"分析不同阶段时，先写社会条件和主要矛盾，再写中心任务如何调整，最后用行动或成果说明调整为何有效。","memory":"看矛盾，定任务，验行动。"},{"id":"2-36-1","paper":2,"number":36,"part":1,"subject":"史纲","theme":"历史与治理","title":"民族复兴与现代化道路","answer":"写清近代追求国家独立、人民解放和富强的历史背景，再联系现代化道路如何回应这些目标。按阶段说明接续关系。","memory":"前人立志，后人接续。"},{"id":"2-36-2","paper":2,"number":36,"part":2,"subject":"史纲","theme":"党的建设","title":"党的建设与国家治理","answer":"组织是否有效、决策责任是否落实，影响国家治理的执行力。从党的自身建设讲到制度运行和公共事务成效。","memory":"组织强，责任清，治理实。"},{"id":"3-36-1","paper":3,"number":36,"part":1,"subject":"史纲","theme":"党的建设","title":"跳出历史周期率","answer":"把人民监督和自我革命联系起来。外部监督帮助发现问题，内部改革负责纠偏和改进，两者共同约束权力运行。","memory":"群众监督管外部，自我革命纠内部。"},{"id":"3-36-2","paper":3,"number":36,"part":2,"subject":"史纲","theme":"党的建设","title":"不同时期的管党治党","answer":"按历史阶段指出各自任务和风险，再用相应的建设措施说明党如何保持组织功能和解决内部问题。","memory":"一时期，一任务，一措施。"},{"id":"4-36-1","paper":4,"number":36,"part":1,"subject":"史纲","theme":"长征与革命","title":"长征胜利的历史意义","answer":"先写革命力量渡过危机，再写战略转移带来的新局面，最后说明长期影响。时间顺序和因果顺序要清楚。","memory":"走出危机，打开局面，留下精神。"},{"id":"4-36-2","paper":4,"number":36,"part":2,"subject":"史纲","theme":"长征与革命","title":"军队建设的目标与支撑","answer":"从政治方向、组织建设、科技与人才、练兵实践展开。写明每个条件如何具体服务于军队建设目标。","memory":"方向定得住，本领练得实。"},{"id":"1-37-1","paper":1,"number":37,"part":1,"subject":"思法","theme":"理想与青年","title":"爱国主义的实践","answer":"理解爱国情感、认同与行动的关系。联系青年实际，把个人学习、专业实践和社会责任写成具体行动。","memory":"有认同，有本领，有行动。"},{"id":"1-37-2","paper":1,"number":37,"part":2,"subject":"思法","theme":"理想与青年","title":"理想实现与人生矛盾","answer":"理想要经过长期实践才能实现。遇到个人目标与现实条件的落差，辨明哪些条件可改变，再把眼前行动接到长期目标上。","memory":"目标放远，行动落近。"},{"id":"2-37-1","paper":2,"number":37,"part":1,"subject":"思法","theme":"理想与青年","title":"理想、信念、信仰","answer":"理想提供方向，信念让人持续行动，信仰体现更深层的价值认同。落到材料时说明它们如何支撑一个人的选择。","memory":"理想指路，信念撑脚步，信仰定取向。"},{"id":"2-37-2","paper":2,"number":37,"part":2,"subject":"思法","theme":"长征与革命","title":"革命道德与长征精神","answer":"从历史实践提炼坚定信念、集体责任和艰苦奋斗，再说明今天如何通过学习、职业和公共生活践行。","memory":"从历史找精神，从现在写行动。"},{"id":"3-37-1","paper":3,"number":37,"part":1,"subject":"思法","theme":"理想与青年","title":"个人价值与社会贡献","answer":"个人价值与社会价值联系在一起。用自己具备的本领回应社会需求，在实际贡献中实现个人成长。","memory":"把本领用在别人需要处。"},{"id":"3-37-2","paper":3,"number":37,"part":2,"subject":"思法","theme":"公共生活","title":"诚信与友善","answer":"诚信使合作可信，友善让交往有尊重。结合材料写出人物的行为、行为怎样影响关系，以及如何在日常生活践行。","memory":"守约可信，待人有温度。"},{"id":"4-37-1","paper":4,"number":37,"part":1,"subject":"思法","theme":"公共生活","title":"公共秩序与权利边界","answer":"公共空间中行使权利时要考虑他人权益和公共秩序。遇到冲突，依据规则沟通和解决，并履行相应义务。","memory":"行权看边界，冲突按规则。"},{"id":"4-37-2","paper":4,"number":37,"part":2,"subject":"思法","theme":"公共生活","title":"科学立法","answer":"立法要回应真实需求、遵循规律和程序、听取意见，并使权利义务安排清晰可执行。可从调研、论证、征求意见说明。","memory":"问需求，作论证，听意见。"},{"id":"1-38-1","paper":1,"number":38,"part":1,"subject":"当代","theme":"开放与全球治理","title":"区域合作","answer":"从合作平台、规则协调和发展共享写起。用材料中的具体合作说明怎样促进区域互联、贸易便利和共同发展。","memory":"平台聚合，协作落地，共享成果。"},{"id":"1-38-2","paper":1,"number":38,"part":2,"subject":"当代","theme":"大国关系","title":"大国互动与世界稳定","answer":"大国政策具有外溢影响。通过沟通管控分歧、扩大共同利益，能减少对抗风险并给国际合作提供稳定预期。","memory":"分歧可管，共同利益可做。"},{"id":"2-38-1","paper":2,"number":38,"part":1,"subject":"当代","theme":"开放与全球治理","title":"国际秩序与多边规则","answer":"围绕规则从何而来、如何平等适用、争议如何协商写。说明多边机制为何有利于稳定预期和维护各国共同利益。","memory":"规则共议，执行讲一致。"},{"id":"2-38-2","paper":2,"number":38,"part":2,"subject":"当代","theme":"开放与全球治理","title":"高水平对外开放","answer":"开放让国内发展更有效地连接外部市场和资源，也为其他经济体提供合作空间。用制度安排和市场机会说明互利如何实现。","memory":"连市场，通规则，增机会。"},{"id":"3-38-1","paper":3,"number":38,"part":1,"subject":"当代","theme":"大国关系","title":"大国关系稳定的意义","answer":"清晰的沟通和政策预期有助于避免误判。把双边关系的合作空间和对全球议题的影响一并交代。","memory":"减少误判，扩大合作，稳定预期。"},{"id":"3-38-2","paper":3,"number":38,"part":2,"subject":"当代","theme":"大国关系","title":"高层沟通与民间交往","answer":"高层沟通明确方向并推动解决关键问题，民间交流积累长期互信。用材料分别指出两种渠道如何发挥作用。","memory":"高层定方向，民间积互信。"},{"id":"4-38-1","paper":4,"number":38,"part":1,"subject":"当代","theme":"开放与全球治理","title":"开放创新与公共产品","answer":"通过共享技术、降低参与门槛扩大多方创新。说明怎样兼顾发展、安全与利益共享，使技术合作产生公共价值。","memory":"开放让人能参与，共享让合作有所得。"},{"id":"4-38-2","paper":4,"number":38,"part":2,"subject":"当代","theme":"开放与全球治理","title":"文明多样性与共同价值","answer":"文明差异有其历史和社会背景。以平等交流和相互学习处理差异，在共同关切上开展合作。","memory":"承认差异，平等互学，落实合作。"}],"lookup":[{"category":"马原 · 从词找原理","subject":"马原","cue":"借鉴、照搬、因地制宜","answer":"用普遍性和特殊性解释共同规律与当地条件，指出具体调整在哪里。"},{"category":"马原 · 从词找原理","subject":"马原","cue":"全局、局部、统筹、协同","answer":"用联系和系统观念解释各环节怎样相互作用，再指出整体目标如何约束局部选择。"},{"category":"马原 · 从词找原理","subject":"马原","cue":"尊重规律、发挥主动性、把握时机","answer":"先交代客观条件，再写认识和利用条件的行动，最后写怎样用实践检验。"},{"category":"马原 · 从词找原理","subject":"马原","cue":"调查、试点、反馈、推广","answer":"用实践与认识的关系，按获得经验、形成认识、回到实践的链条写。"},{"category":"马原 · 从词找原理","subject":"马原","cue":"新旧、冲突、转化、协同","answer":"用对立统一分析两方面及其关系。只有材料给出依据时，才展开转化条件。"},{"category":"马原 · 从词找原理","subject":"马原","cue":"科技、算法、规范、受益者","answer":"从技术作用的两面性切入，同时评价规律、用途和结果。"},{"category":"新思想 · 为什么","subject":"新思想","cue":"问必要性或重要性","answer":"依次写这一举措解决的现实问题、在全局中的作用、带来的具体成效。"},{"category":"新思想 · 为什么","subject":"新思想","cue":"问发展为什么要落到民生","answer":"写群众的现实需求，说明发展如何提供改善条件，再用就业、教育或公共服务举证。"},{"category":"新思想 · 为什么","subject":"新思想","cue":"问为什么强调党的建设","answer":"从使命任务、组织执行、作风和监督切入。用材料说明哪项建设解决了哪类问题。"},{"category":"新思想 · 怎么办","subject":"新思想","cue":"问如何推动发展","answer":"先确定瓶颈，再从技术创新、人才和产业落地选材料支持的做法。"},{"category":"新思想 · 怎么办","subject":"新思想","cue":"问如何落实决策","answer":"写清谁负责、如何协同、怎么执行、用什么结果检查落实。"},{"category":"新思想 · 怎么办","subject":"新思想","cue":"问如何让群众参与","answer":"从听取意见、意见进入决策、结果反馈和实施监督选四步中的相关环节。"},{"category":"新思想 · 常用角度","subject":"新思想","cue":"跨地区协作","answer":"从统一协调、各地互补和长期受益三处组织答案。"},{"category":"新思想 · 常用角度","subject":"新思想","cue":"文化发展","answer":"同时考虑文化的凝聚与育人作用，以及文化产品、服务和产业的实际转化。"},{"category":"史纲 · 按历史过程答","subject":"史纲","cue":"为什么会出现历史转折","answer":"按背景、关键选择、结果组织答案，把转折前后的变化说清楚。"},{"category":"史纲 · 按历史过程答","subject":"史纲","cue":"问不同时期的任务","answer":"每个时期写清矛盾、任务、行动三件事，避免把不同阶段混写。"},{"category":"史纲 · 按历史过程答","subject":"史纲","cue":"问历史意义","answer":"写当时解决的问题、后来开启的局面，以及影响如何延续。"},{"category":"史纲 · 按历史过程答","subject":"史纲","cue":"问精神的当代意义","answer":"先从史实概括精神，再给出现实生活中可执行的一种做法。"},{"category":"思法 · 从价值落到行动","subject":"思法","cue":"理想、信念、信仰","answer":"说明目标、持续行动和价值认同各自发挥什么作用，再给出人物的选择证据。"},{"category":"思法 · 从价值落到行动","subject":"思法","cue":"青年、成长、人生价值","answer":"指出个人能力怎样回应社会需要，写出一项明确的行动及其影响。"},{"category":"思法 · 从价值落到行动","subject":"思法","cue":"诚信、友善、公共生活","answer":"写行为如何影响信任、合作或秩序，然后说明个人怎样承担责任。"},{"category":"思法 · 从价值落到行动","subject":"思法","cue":"权利边界、冲突、立法","answer":"同时看个人权利、他人权益和公共利益，通过规则、程序和参与处理。"},{"category":"当代 · 从主张到例证","subject":"当代","cue":"国际规则、多边合作","answer":"写利害相关方如何参与制定规则、怎样共同执行、出现分歧怎样协商。"},{"category":"当代 · 从主张到例证","subject":"当代","cue":"开放、公共产品、区域平台","answer":"写提供了哪些连接或资源、降低了什么门槛、合作方各得到什么。"},{"category":"当代 · 从主张到例证","subject":"当代","cue":"大国关系、外交、互信","answer":"从减少误判、管理分歧、扩大合作解释，区分高层沟通和民间交往的作用。"},{"category":"当代 · 从主张到例证","subject":"当代","cue":"不同文明、对话、共识","answer":"从理解差异、平等交流、交流成果转化成共同实践三个角度选写。"}]}</script>
+<script>
+'use strict';
+const {questions,lookup}=JSON.parse(document.getElementById('review-data').textContent);
+const sections=[['map','思维导图'],['themes','按主题四套连背'],['lookup','万能检索库'],['memory','口诀总表']];
+const subjects=['马原','新思想','史纲','思法','当代'];
+const id=name=>document.getElementById(name);
+const state={tab:'map',subject:'',search:''};
+const el=(tag,cls,text)=>{
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text!==undefined)n.textContent=text;
+  return n;
+};
+const format=({paper,number,part})=>'卷'+'一二三四'[paper-1]+' '+number+'（'+part+'）';
+const label=(text)=>el('span','tag',text);
+const textKey=input=>input.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+const matches=(...strings)=>textKey(strings.join(' ')).includes(textKey(state.search));
+const bySubject=(q)=>!state.subject||q.subject===state.subject;
+const grouped=(items,key)=>items.reduce((map,item)=>{
+  const k=key(item);
+  if(!map.has(k))map.set(k,[]);
+  map.get(k).push(item);
+  return map;
+},new Map());
+function controls(container,choices,active,onSelect){
+  container.replaceChildren(...choices.map(([value,title])=>{
+    const button=el('button','',title);
+    button.type='button';
+    button.setAttribute('aria-pressed',String(value===active));
+    button.addEventListener('click',()=>{
+      for(const sibling of container.children)sibling.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-pressed','true');
+      onSelect(value);
+    });
+    return button;
+  }));
+}
+function group(title,count){
+  const box=el('div','group');
+  const head=el('div','group-title');
+  head.append(el('h3','',title),el('span','hint',count));
+  box.append(head);
+  return box;
+}
+function note(q){
+  const d=el('details','row');
+  const header=el('summary');
+  header.append(label(format(q)),q.title);
+  const body=el('div','detail');
+  body.append(el('p','',q.answer),el('p','memory',q.memory));
+  d.id='q-'+q.id;
+  d.append(header,body);
+  return d;
+}
+function mapView(rows){
+  return [...grouped(rows,q=>q.subject)].map(([subject,items])=>{
+    const box=group(subject+' · 第 '+items[0].number+' 题',items.length+' 问');
+    const tree=el('div','tree');
+    tree.append(...items.map(note));
+    box.append(tree);
+    return box;
+  });
+}
+function themesView(rows){
+  return [...grouped(rows,q=>q.theme)].sort((a,b)=>b[1].length-a[1].length).map(([theme,items])=>{
+    const box=group(theme,items.length+' 问');
+    box.append(...items.map(note));
+    return box;
+  });
+}
+function lookupView(rows){
+  return [...grouped(rows,row=>row.category)].map(([category,items])=>{
+    const box=el('details','group');
+    box.open=Boolean(state.search.trim());
+    const head=el('summary','group-title');
+    head.append(el('strong','',category),el('span','hint',items.length+' 条'));
+    box.append(head);
+    for(const row of items){
+      const wrap=el('div','row lookup');
+      wrap.append(el('strong','',row.cue),el('p','',row.answer));
+      box.append(wrap);
+    }
+    return box;
+  });
+}
+function memoryView(rows){
+  return [...grouped(rows,q=>q.paper)].map(([paper,items])=>{
+    const box=group('卷'+'一二三四'[paper-1],items.length+' 问');
+    for(const q of items){
+      const row=el('div','mnemonic');
+      const text=el('div');
+      text.append(el('p','memory',q.memory),el('p','hint',q.title));
+      row.append(label(format(q)),text);
+      box.append(row);
+    }
+    return box;
+  });
+}
+function render(){
+  id('section-title').textContent=sections.find(([key])=>key===state.tab)[1];
+  const lib=state.tab==='lookup';
+  const rows=lib
+    ? lookup.filter(x=>bySubject(x)&&matches(x.category,x.cue,x.answer))
+    : questions.filter(q=>bySubject(q)&&matches(q.id,format(q),q.subject,q.title,q.theme,q.answer,q.memory));
+  const views={map:mapView,themes:themesView,lookup:lookupView,memory:memoryView};
+  id('count').textContent=rows.length+(lib?' 条':' 问');
+  id('content').replaceChildren(...(rows.length?views[state.tab](rows):[el('p','empty','没有匹配的内容，试试其他关键词。')]));
+}
+controls(id('tabs'),sections,state.tab,key=>{state.tab=key;render()});
+controls(id('filters'),[['','全部'],...subjects.map(s=>[s,s])],state.subject,subject=>{state.subject=subject;render()});
+id('search').addEventListener('input',event=>{state.search=event.target.value;render()});
+render();
+</script>
+</body>
+</html>
